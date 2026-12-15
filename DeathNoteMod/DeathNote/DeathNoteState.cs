@@ -34,9 +34,30 @@ public static class DeathNoteState
 
     public static void Open()
     {
-        var me = PlayerControl.LocalPlayer;
-        if (IsOpen || me == null || me.Data == null || me.Data.Role is not KiraRole)
+        try
         {
+            OpenInner();
+        }
+        catch (System.Exception e)
+        {
+            DnLog.Error("Could not open the Death Note: " + e);
+            IsOpen = false;
+        }
+    }
+
+    private static void OpenInner()
+    {
+        var me = PlayerControl.LocalPlayer;
+        DnLog.Info("Death Note button pressed.");
+        if (IsOpen || me == null || me.Data == null)
+        {
+            DnLog.Info("Not opening: already open or no local player.");
+            return;
+        }
+
+        if (me.Data.Role is not KiraRole)
+        {
+            DnLog.Info("Not opening: local role is " + (me.Data.Role != null ? me.Data.Role.GetType().Name : "null"));
             return;
         }
 
@@ -47,14 +68,23 @@ public static class DeathNoteState
 
         // Everyone alive except Kiras (you can't write a fellow Kira's name).
         var victims = MiraAPI.Utilities.Helpers.GetAlivePlayers()
-            .Where(p => p != null && p.Data != null && !p.Data.Disconnected && !p.Data.Role.IsImpostor)
+            .Where(p => p != null && p.Data != null && p.PlayerId != me.PlayerId && !p.Data.Disconnected
+                        && (p.Data.Role == null || !p.Data.Role.IsImpostor))
             .ToList();
 
         foreach (var p in victims)
         {
-            var colorId = p.Data.DefaultOutfit.ColorId;
-            Colors.Add(new ColorEntry(p.PlayerId, NiceColorName(colorId), Palette.PlayerColors[colorId]));
-            Names.Add(new NameEntry(p.PlayerId, p.Data.PlayerName));
+            try
+            {
+                int colorId = p.Data.DefaultOutfit.ColorId;
+                var color = colorId >= 0 && colorId < Palette.PlayerColors.Length ? (Color)Palette.PlayerColors[colorId] : Color.gray;
+                Colors.Add(new ColorEntry(p.PlayerId, NiceColorName(colorId), color));
+                Names.Add(new NameEntry(p.PlayerId, string.IsNullOrEmpty(p.Data.PlayerName) ? "Player " + p.PlayerId : p.Data.PlayerName));
+            }
+            catch (System.Exception e)
+            {
+                DnLog.Error($"Skipping player {p.PlayerId}: {e.Message}");
+            }
         }
 
         // Shuffle each list separately so the order gives nothing away.
@@ -62,7 +92,17 @@ public static class DeathNoteState
         Shuffle(Names);
 
         IsOpen = true;
-        HeldNotebook.RpcSetNotebook(me, true);
+        DnLog.Info($"Death Note opened with {Colors.Count} names.");
+
+        try
+        {
+            HeldNotebook.RpcSetNotebook(me, true);
+        }
+        catch (System.Exception e)
+        {
+            DnLog.Error("Could not show the notebook to other players: " + e);
+            HeldNotebook.Set(me, true);
+        }
     }
 
     public static void Close()
@@ -78,12 +118,33 @@ public static class DeathNoteState
 
         if (PlayerControl.LocalPlayer != null)
         {
-            HeldNotebook.RpcSetNotebook(PlayerControl.LocalPlayer, false);
+            try
+            {
+                HeldNotebook.RpcSetNotebook(PlayerControl.LocalPlayer, false);
+            }
+            catch (System.Exception e)
+            {
+                DnLog.Error("Could not hide the notebook for other players: " + e);
+                HeldNotebook.Set(PlayerControl.LocalPlayer, false);
+            }
         }
     }
 
     /// <summary>Kira presses WRITE. Kills only if the color and the name belong to the same living player.</summary>
     public static void Write()
+    {
+        try
+        {
+            WriteInner();
+        }
+        catch (System.Exception e)
+        {
+            DnLog.Error("Writing in the Death Note failed: " + e);
+            Close();
+        }
+    }
+
+    private static void WriteInner()
     {
         if (!CanWrite)
         {
@@ -96,6 +157,8 @@ public static class DeathNoteState
 
         var target = MiraAPI.Utilities.Helpers.GetAlivePlayers().FirstOrDefault(p => p != null && p.PlayerId == name.PlayerId);
         var match = color.PlayerId == name.PlayerId && target != null && !target.Data.IsDead && !target.Data.Disconnected;
+
+        DnLog.Info($"Wrote color of player {color.PlayerId} and name of player {name.PlayerId}: match={match}");
 
         if (match)
         {
@@ -154,7 +217,16 @@ public static class DeathNoteState
 
     private static string NiceColorName(int colorId)
     {
-        var raw = Palette.GetColorName(colorId) ?? "?";
+        string raw;
+        try
+        {
+            raw = Palette.GetColorName(colorId) ?? "?";
+        }
+        catch
+        {
+            raw = "Color " + colorId;
+        }
+
         return raw.Length <= 1 ? raw.ToUpperInvariant() : char.ToUpperInvariant(raw[0]) + raw[1..].ToLowerInvariant();
     }
 

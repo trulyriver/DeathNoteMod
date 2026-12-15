@@ -21,6 +21,7 @@ public class DeathNoteGui(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     private GUIStyle? _invisible;
     private GUIStyle? _bigButton;
     private int _styleFontBase;
+    private bool _loggedFirstDraw;
 
     private void OnGUI()
     {
@@ -31,12 +32,18 @@ public class DeathNoteGui(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
         try
         {
+            if (!_loggedFirstDraw)
+            {
+                _loggedFirstDraw = true;
+                DnLog.Info("Drawing the Death Note on screen.");
+            }
+
             Draw();
         }
         catch (Exception e)
         {
+            DnLog.Error("Death Note screen error: " + e);
             DeathNoteState.Close();
-            Debug.LogError("[DeathNote] GUI error: " + e);
         }
     }
 

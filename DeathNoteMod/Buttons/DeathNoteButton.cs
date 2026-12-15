@@ -43,6 +43,7 @@ public sealed class DeathNoteButton : CustomActionButton
 
     public override void ClickHandler()
     {
+        DnLog.Info($"Death Note clicked (open={DeathNoteState.IsOpen}, timer={Timer:0.0}, canUse={CanUse()}).");
         if (DeathNoteState.IsOpen)
         {
             DeathNoteState.Close();

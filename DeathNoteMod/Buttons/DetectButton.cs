@@ -26,6 +26,8 @@ public sealed class DetectButton : CustomActionButton<PlayerControl>
 
     public override LoadableAsset<Sprite> Sprite => DeathNoteAssets.DetectButton;
 
+    public override ButtonLocation Location => ButtonLocation.BottomRight;
+
     public override MiraKeybind? Keybind => MiraGlobalKeybinds.PrimaryAbility;
 
     public override bool Enabled(RoleBehaviour? role) => role is LRole;
