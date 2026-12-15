@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Builds DeathNoteMod-Steam.zip: everything a player unzips into their Among Us folder.
+set -euo pipefail
+
+OUT=package
+rm -rf "$OUT" DeathNoteMod-Steam.zip
+mkdir -p "$OUT/BepInEx/plugins" "$OUT/CorsacCosmetics/Hats"
+
+NUGET="$HOME/.nuget/packages"
+find_dll() { find "$1" -path '*lib/net6.0/*' -name "$2" | head -n 1; }
+
+# 1. The mod itself, plus the frameworks it runs on (exact versions it was built against).
+cp DeathNoteMod/bin/Release/net6.0/DeathNoteMod.dll "$OUT/BepInEx/plugins/"
+cp "$(find_dll "$NUGET/reactor/2.5.0-ci.371" Reactor.dll)" "$OUT/BepInEx/plugins/"
+cp "$(find_dll "$NUGET/allofus.miraapi/0.6.1" MiraAPI.dll)" "$OUT/BepInEx/plugins/"
+
+# 2. CorsacCosmetics (MIT licensed) loads the custom hats, plus the hats themselves.
+if curl -fsSL -o "$OUT/BepInEx/plugins/CorsacCosmetics.dll" \
+     https://github.com/XtraCube/CorsacCosmetics/releases/download/4.0.0/CorsacCosmetics.dll; then
+  cp Cosmetics/Hats/* "$OUT/CorsacCosmetics/Hats/"
+else
+  echo "::warning::Could not download CorsacCosmetics; hats left out of this zip."
+  rm -f "$OUT/BepInEx/plugins/CorsacCosmetics.dll"
+fi
+
+# 3. BepInEx (the mod loader), 32-bit Windows build used by the Steam version of Among Us.
+BEP_URL="https://builds.bepinex.dev/projects/bepinex_be/735/BepInEx-Unity.IL2CPP-win-x86-6.0.0-be.735%2B5fef357.zip"
+if curl -fsSL -o bepinex.zip "$BEP_URL"; then
+  unzip -q -o bepinex.zip -d "$OUT"
+  rm -f bepinex.zip
+else
+  echo "::warning::Could not download BepInEx; players must install BepInEx be.735 (x86) themselves."
+fi
+
+cp INSTALL.txt "$OUT/"
+(cd "$OUT" && zip -q -r ../DeathNoteMod-Steam.zip .)
+echo "Built DeathNoteMod-Steam.zip"
+ls -R "$OUT" | head -50

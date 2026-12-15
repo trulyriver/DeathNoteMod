@@ -1,0 +1,50 @@
+name: Build Death Note Mod
+
+# Runs every time you push code to GitHub (or when you press "Run workflow" on the Actions tab).
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.nuget/packages
+            ~/.cache/bepinex
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build the mod
+        run: dotnet build DeathNoteMod/DeathNoteMod.csproj -c Release
+
+      - name: Package a ready-to-install zip
+        run: bash .github/package.sh
+
+      - name: Upload zip (Actions tab)
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeathNoteMod-Steam
+          path: DeathNoteMod-Steam.zip
+
+      - name: Publish a download on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Death Note Mod v1.0.${{ github.run_number }}
+          make_latest: true
+          files: DeathNoteMod-Steam.zip
+          body: |
+            Download **DeathNoteMod-Steam.zip** below and follow INSTALL.txt inside it.
+            Everyone in the lobby needs this same version.

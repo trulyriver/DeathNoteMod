@@ -1,0 +1,34 @@
+DEATH NOTE MOD FOR AMONG US (Steam, Windows)
+============================================
+
+INSTALL
+1. In Steam, right-click Among Us > Manage > Browse local files.
+2. Go up one folder, copy the "Among Us" folder and paste it, then rename the copy
+   to "Among Us - Death Note". (This keeps your normal game untouched.)
+3. Unzip everything from this zip into "Among Us - Death Note".
+   "Among Us.exe", the "BepInEx" folder and the "CorsacCosmetics" folder
+   should all be side by side.
+4. Run "Among Us.exe" from that folder. The first launch can take a few
+   minutes while the mod loader sets itself up. That's normal.
+
+PLAYING
+- Everyone in the lobby needs this mod (same version). Use a private lobby.
+- The host sets the number of Kiras with the normal "# Impostors" setting.
+  Keep the vanilla Impostor roles (Shapeshifter, Phantom, Viper) at 0%.
+- L's spawn count/chance is in the mod's role settings in the lobby.
+
+ROLES
+- Kira (replaces Impostor): press DEATH NOTE (or T) to open the notebook.
+  Pick a color on the left page and a name on the right, then WRITE.
+  If they're the same player, that player dies wherever they are.
+  Wrong guess = nothing happens, but the cooldown still starts.
+  While the notebook is open, EVERYONE can see Kira holding it.
+  Kira can still vent and sabotage, and Kiras can see each other.
+- L: once per round, stand next to a living player and press DETECT (or T).
+  Only you see their role. Detect recharges after every meeting.
+  Players who are dead or inside a vent can't be detected.
+- Innocent (the old Crewmate): do tasks, find Kira, vote them out.
+
+HATS
+- "Light Yagami Hair" and "L Lawliet Hair" are in the hat menu.
+  Other players see them only if they have this mod installed too.
