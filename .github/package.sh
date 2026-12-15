@@ -35,4 +35,3 @@ fi
 cp INSTALL.txt "$OUT/"
 (cd "$OUT" && zip -q -r ../DeathNoteMod-Steam.zip .)
 echo "Built DeathNoteMod-Steam.zip"
-ls -R "$OUT" | head -50
