@@ -16,6 +16,9 @@ public static class DeathNoteAssets
     // The notebook everyone sees in Kira's hands while it is open (higher pixels-per-unit = smaller in game).
     public static LoadableResourceAsset HeldNotebook { get; } = new("DeathNoteMod.Resources.DeathNoteHeld.png", Asm, 160f);
 
+    // Plain white square (16px at 16 pixels-per-unit = exactly 1 unit), tinted for swatches and buttons.
+    public static LoadableResourceAsset White { get; } = new("DeathNoteMod.Resources.White.png", Asm, 16f);
+
     // The open notebook that covers Kira's screen.
     public static LoadableResourceAsset NotebookPage { get; } = new("DeathNoteMod.Resources.NotebookPage.png", Asm);
 }

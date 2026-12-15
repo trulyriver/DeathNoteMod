@@ -1,7 +1,6 @@
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
-using DeathNoteMod.DeathNote;
 using DeathNoteMod.Patches;
 using HarmonyLib;
 using MiraAPI;
@@ -41,9 +40,6 @@ public partial class DeathNotePlugin : BasePlugin, IMiraPlugin
     {
         // Renames vanilla "Crewmate" to "Innocent" (and "Impostor" to "Kira").
         LocalizationManager.Register(new DeathNoteNames());
-
-        // Draws Kira's open Death Note on their screen.
-        AddComponent<DeathNoteGui>();
 
         Harmony.PatchAll();
         Log.LogInfo("Death Note loaded.");

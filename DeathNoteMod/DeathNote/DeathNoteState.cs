@@ -26,9 +26,21 @@ public static class DeathNoteState
 
     public static List<NameEntry> Names { get; } = new();
 
-    public static int SelectedColor { get; set; } = -1;
+    public static int SelectedColor { get; private set; } = -1;
 
-    public static int SelectedName { get; set; } = -1;
+    public static int SelectedName { get; private set; } = -1;
+
+    public static void ToggleColor(int index)
+    {
+        SelectedColor = SelectedColor == index ? -1 : index;
+        NotebookUi.Refresh();
+    }
+
+    public static void ToggleName(int index)
+    {
+        SelectedName = SelectedName == index ? -1 : index;
+        NotebookUi.Refresh();
+    }
 
     public static bool CanWrite => IsOpen && SelectedColor >= 0 && SelectedName >= 0;
 
@@ -93,6 +105,7 @@ public static class DeathNoteState
 
         IsOpen = true;
         DnLog.Info($"Death Note opened with {Colors.Count} names.");
+        NotebookUi.Show();
 
         try
         {
@@ -115,6 +128,7 @@ public static class DeathNoteState
         IsOpen = false;
         SelectedColor = -1;
         SelectedName = -1;
+        NotebookUi.Hide();
 
         if (PlayerControl.LocalPlayer != null)
         {
@@ -208,6 +222,7 @@ public static class DeathNoteState
     /// <summary>Called at the start of each game.</summary>
     public static void Reset()
     {
+        NotebookUi.Hide();
         IsOpen = false;
         SelectedColor = -1;
         SelectedName = -1;
