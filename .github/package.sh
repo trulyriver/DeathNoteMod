@@ -11,7 +11,11 @@ find_dll() { find "$1" -path '*lib/net6.0/*' -name "$2" | head -n 1; }
 
 # 1. The mod itself, plus the frameworks it runs on (exact versions it was built against).
 cp DeathNoteMod/bin/Release/net6.0/DeathNoteMod.dll "$OUT/BepInEx/plugins/"
-cp "$(find_dll "$NUGET/reactor/2.5.0-ci.371" Reactor.dll)" "$OUT/BepInEx/plugins/"
+# Prefer the freshly built Reactor (supports newer game versions); fall back to the NuGet one.
+REACTOR_DLL=$(find ext/Reactor/Reactor/bin/Release -name Reactor.dll 2>/dev/null | head -n 1 || true)
+[ -z "$REACTOR_DLL" ] && REACTOR_DLL=$(find_dll "$NUGET/reactor/2.5.0-ci.371" Reactor.dll)
+echo "Using Reactor: $REACTOR_DLL"
+cp "$REACTOR_DLL" "$OUT/BepInEx/plugins/"
 cp "$(find_dll "$NUGET/allofus.miraapi/0.6.1" MiraAPI.dll)" "$OUT/BepInEx/plugins/"
 
 # 2. CorsacCosmetics (MIT licensed) loads the custom hats, plus the hats themselves.
