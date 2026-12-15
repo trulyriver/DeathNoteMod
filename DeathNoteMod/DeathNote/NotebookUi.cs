@@ -229,7 +229,7 @@ public static class NotebookUi
         var tmp = go.AddComponent<TextMeshPro>();
         var template = HudManager.Instance.TaskPanel.taskText;
         tmp.font = template.font;
-        tmp.fontMaterial = template.fontMaterial;
+        tmp.fontSharedMaterial = template.font.material;
         tmp.fontSize = fontSize;
         tmp.fontStyle = style;
         tmp.color = color;
@@ -237,6 +237,21 @@ public static class NotebookUi
         tmp.richText = false;
         tmp.rectTransform.sizeDelta = new Vector2(width, 0.5f);
         tmp.text = text;
+
+        // Clean "ink on paper" letters: no game-style outline or drop shadow.
+        try
+        {
+            tmp.outlineWidth = 0f;
+            var mat = tmp.fontMaterial;
+            mat.DisableKeyword("OUTLINE_ON");
+            mat.DisableKeyword("UNDERLAY_ON");
+            mat.DisableKeyword("UNDERLAY_INNER");
+        }
+        catch (Exception e)
+        {
+            DnLog.Error("Couldn't remove the text outline: " + e.Message);
+        }
+
         return tmp;
     }
 
