@@ -23,13 +23,13 @@ else
   rm -f "$OUT/BepInEx/plugins/CorsacCosmetics.dll"
 fi
 
-# 3. BepInEx (the mod loader), 32-bit Windows build used by the Steam version of Among Us.
-BEP_URL="https://builds.bepinex.dev/projects/bepinex_be/735/BepInEx-Unity.IL2CPP-win-x86-6.0.0-be.735%2B5fef357.zip"
+# 3. BepInEx (the mod loader), 64-bit Windows build used by the current Steam version of Among Us.
+BEP_URL="https://builds.bepinex.dev/projects/bepinex_be/735/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.735%2B5fef357.zip"
 if curl -fsSL -o bepinex.zip "$BEP_URL"; then
   unzip -q -o bepinex.zip -d "$OUT"
   rm -f bepinex.zip
 else
-  echo "::warning::Could not download BepInEx; players must install BepInEx be.735 (x86) themselves."
+  echo "::warning::Could not download BepInEx; players must install BepInEx be.735 (x64) themselves."
 fi
 
 cp INSTALL.txt "$OUT/"
