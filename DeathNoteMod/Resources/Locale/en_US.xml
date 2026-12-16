@@ -3,7 +3,7 @@
     <string name="DeathNote.Role.Kira">Kira</string>
     <string name="DeathNote.Role.Kira.IntroBlurb">Write their name. Pick their color.</string>
     <string name="DeathNote.Role.Kira.MedDescription">Open the Death Note, pick a victim's color and name. If both match the same player, they die.</string>
-    <string name="DeathNote.Role.Kira.TabDescription">Open the Death Note and choose a color and a name. If they belong to the same player, that player dies wherever they are. A wrong guess still uses your cooldown. Everyone can see the notebook in your hands while it is open!</string>
+    <string name="DeathNote.Role.Kira.TabDescription">Pick a color and a name in the Death Note. If they match, that player dies. A wrong guess still starts your cooldown.</string>
     <string name="DeathNote.Role.Kira.WikiDescription">Kira replaces the Impostor. Kira has no normal kill button. Instead, Kira opens the Death Note, picks a player's color and a player's name, and if they match, that player dies anywhere on the map. A wrong match does nothing but still starts the cooldown. While the Death Note is open, everyone can see Kira holding it. Kira can still vent and sabotage, and Kiras can see each other.</string>
 
     <string name="DeathNote.Role.L">L</string>
