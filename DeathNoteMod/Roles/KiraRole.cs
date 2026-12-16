@@ -20,6 +20,9 @@ public sealed class KiraRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ICustomRole
 
     public ModdedRoleTeams Team => ModdedRoleTeams.Impostor;
 
+    // Shown when a Kira is voted out (with "Confirm Ejects" on).
+    public string? GetCustomEjectionMessage(NetworkedPlayerInfo player) => $"{player.PlayerName} was Kira.";
+
     public CustomRoleConfiguration Configuration => new(this)
     {
         UseVanillaKillButton = false,
