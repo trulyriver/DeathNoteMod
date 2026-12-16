@@ -21,6 +21,14 @@ public sealed class DeathNoteNames : LocalizationProvider
             case StringNames.Impostor:
                 result = "Kira";
                 return true;
+
+            // Intro line under the team title. [FF1919FF]...[] is the game's own red-text markup.
+            case StringNames.NumImpostorsS:
+                result = "There is [FF1919FF]1 Kira[] among us";
+                return true;
+            case StringNames.NumImpostorsP:
+                result = "There are [FF1919FF]{0} Kiras[] among us";
+                return true;
             default:
                 result = null;
                 return false;
