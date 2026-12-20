@@ -12,7 +12,10 @@ INSTALL
    minutes while the mod loader sets itself up. That's normal.
 
 PLAYING
-- Everyone in the lobby needs this mod (same version). Use a private lobby.
+- Everyone in the lobby needs this mod (same version).
+- IMPORTANT: Official Among Us servers don't allow modded games. On the main menu,
+  click Online, then change the REGION (bottom right) to "Modded NA" (or Modded EU /
+  Modded Asia). Everyone must pick the same region. Then host and share the code.
 - The host sets the number of Kiras with the normal "# Impostors" setting.
   Keep the vanilla Impostor roles (Shapeshifter, Phantom, Viper) at 0%.
 - L's spawn count/chance is in the mod's role settings in the lobby.

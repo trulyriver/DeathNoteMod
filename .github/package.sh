@@ -36,6 +36,17 @@ else
   echo "::warning::Could not download BepInEx; players must install BepInEx be.735 (x64) themselves."
 fi
 
+# 4. Mini.RegionInstall (GPL-3.0) adds community servers made for modded games
+#    ("Modded NA", "Modded EU", "Modded Asia"). Official Among Us servers don't allow modded lobbies.
+mkdir -p "$OUT/BepInEx/config"
+if curl -fsSL -o "$OUT/BepInEx/plugins/Mini.RegionInstall.dll" \
+     https://github.com/miniduikboot/Mini.RegionInstall/releases/download/v1.2.0/Mini.RegionInstall.dll; then
+  cp BepInExConfig/at.duikbo.regioninstall.cfg "$OUT/BepInEx/config/"
+else
+  echo "::warning::Could not download Mini.RegionInstall; modded servers left out of this zip."
+  rm -f "$OUT/BepInEx/plugins/Mini.RegionInstall.dll"
+fi
+
 cp INSTALL.txt "$OUT/"
 (cd "$OUT" && zip -q -r ../DeathNoteMod-Steam.zip .)
 echo "Built DeathNoteMod-Steam.zip"
