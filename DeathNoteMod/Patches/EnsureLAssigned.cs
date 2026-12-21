@@ -55,7 +55,7 @@ public static class EnsureLAssigned
 
                 var pick = innocents[Rng.Next(innocents.Count)];
                 innocents.Remove(pick);
-                pick.Object.RpcSetRole(lType);
+                pick.Object.RpcSetRole(lType, true); // true = allowed to replace the role already given
                 DnLog.Info($"No L was assigned, so {pick.PlayerName} is now L.");
             }
         }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using AmongUs.GameOptions;
 using DeathNoteMod.Roles;
@@ -20,7 +21,9 @@ public static class OnlyDeathNoteRoles
     [HarmonyPatch(typeof(CustomRoleUtils), nameof(CustomRoleUtils.CanSpawnOnCurrentMode))]
     public static void OnlyCustomRolesSpawn(RoleBehaviour role, ref bool __result)
     {
-        if (role is not ICustomRole)
+        // The game's own roles all have a built-in RoleTypes value; modded roles (Kira, L) don't.
+        // (Checking "is ICustomRole" here wrongly blocked L, so go by the role's id instead.)
+        if (role != null && Enum.IsDefined(typeof(RoleTypes), role.Role))
         {
             __result = false;
         }
