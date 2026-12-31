@@ -16,9 +16,13 @@ public sealed class DetectButton : CustomActionButton<PlayerControl>
 {
     public override string Name => "Detect";
 
-    public override float Cooldown => 0f;
+    // L must wait this long after each meeting (and at the start of the game) before Detecting.
+    // Detect is still limited to one use per round.
+    public const float WaitSeconds = 25f;
 
-    public override float InitialCooldown => 10f;
+    public override float Cooldown => WaitSeconds;
+
+    public override float InitialCooldown => WaitSeconds;
 
     public override int MaxUses => 1;
 

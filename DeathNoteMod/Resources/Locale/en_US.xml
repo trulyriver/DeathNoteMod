@@ -10,5 +10,5 @@
     <string name="DeathNote.Role.L.IntroBlurb">Find Kira.</string>
     <string name="DeathNote.Role.L.MedDescription">Once per round, stand next to someone and Detect their role.</string>
     <string name="DeathNote.Role.L.TabDescription">Once per round, stand next to a living player and press Detect to learn their role. Your Detect comes back after each meeting.</string>
-    <string name="DeathNote.Role.L.WikiDescription">L is on the Innocent team. Once per round, L can stand next to a living player who is not in a vent and press Detect to see that player's role, for example "John is Kira". Only L sees the result. Detect recharges after every meeting.</string>
+    <string name="DeathNote.Role.L.WikiDescription">L is on the Innocent team. Once per round, L can stand next to a living player who is not in a vent and press Detect to see that player's role, for example "John is Kira". Only L sees the result. Detect recharges after every meeting, and can be used 25 seconds into each round.</string>
 </resources>
