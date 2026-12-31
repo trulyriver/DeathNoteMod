@@ -21,13 +21,13 @@ PLAYING
 - L's spawn count/chance is in the mod's role settings in the lobby.
 
 ROLES
-- Kira (replaces Impostor): press DEATH NOTE (or T) to open the notebook.
+- Kira (replaces Impostor): press DEATH NOTE (or Q) to open the notebook.
   Pick a color on the left page and a name on the right, then WRITE.
   If they're the same player, that player dies wherever they are.
   Wrong guess = nothing happens, but the cooldown still starts.
   While the notebook is open, EVERYONE can see Kira holding it.
   Kira can still vent and sabotage, and Kiras can see each other.
-- L: once per round, stand next to a living player and press DETECT (or T).
+- L: once per round, stand next to a living player and press DETECT (or F).
   Only you see their role. Detect recharges after every meeting.
   Players who are dead or inside a vent can't be detected.
 - Innocent (the old Crewmate): do tasks, find Kira, vote them out.

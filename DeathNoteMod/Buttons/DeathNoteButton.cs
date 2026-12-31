@@ -26,7 +26,8 @@ public sealed class DeathNoteButton : CustomActionButton
 
     public override ButtonLocation Location => ButtonLocation.BottomRight;
 
-    public override MiraKeybind? Keybind => MiraGlobalKeybinds.PrimaryAbility;
+    // The game's own Kill key (Q by default, follows the player's key settings).
+    public override BaseKeybind? Keybind => VanillaKeybinding<KillButton>.Instance;
 
     public override bool Enabled(RoleBehaviour? role) => role is KiraRole;
 

@@ -32,7 +32,8 @@ public sealed class DetectButton : CustomActionButton<PlayerControl>
 
     public override ButtonLocation Location => ButtonLocation.BottomRight;
 
-    public override MiraKeybind? Keybind => MiraGlobalKeybinds.PrimaryAbility;
+    // The game's own role-ability key (F by default, follows the player's key settings).
+    public override BaseKeybind? Keybind => VanillaKeybinding<AbilityButton>.Instance;
 
     public override bool Enabled(RoleBehaviour? role) => role is LRole;
 
@@ -53,6 +54,18 @@ public sealed class DetectButton : CustomActionButton<PlayerControl>
     public override void SetOutline(bool active)
     {
         Target?.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(LRole.LColor));
+    }
+
+    public override void ClickHandler()
+    {
+        base.ClickHandler();
+
+        // No countdown after using it: there are no uses left until the next meeting anyway.
+        // The 25 second wait only runs at the start of the game and after each meeting.
+        if (UsesLeft <= 0)
+        {
+            SetTimer(0f);
+        }
     }
 
     protected override void OnClick()
