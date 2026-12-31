@@ -27,7 +27,7 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Build the mod
-        run: dotnet build DeathNoteMod/DeathNoteMod.csproj -c Release
+        run: dotnet build DeathNoteMod/DeathNoteMod.csproj -c Release -p:RestoreIgnoreFailedSources=true
 
       # The prebuilt Reactor on NuGet breaks on newer Among Us versions;
       # Reactor's latest source finds game internals dynamically, so build it fresh.
@@ -35,7 +35,7 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/NuclearPowered/Reactor.git ext/Reactor
           git -C ext/Reactor log -1 --format='Reactor commit %h (%ci)'
-          dotnet build ext/Reactor/Reactor/Reactor.csproj -c Release
+          dotnet build ext/Reactor/Reactor/Reactor.csproj -c Release -p:RestoreIgnoreFailedSources=true
 
       - name: Package a ready-to-install zip
         run: bash .github/package.sh
